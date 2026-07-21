@@ -1,0 +1,102 @@
+# RippleGuard
+
+Camera-free RF privacy sensing using a low-cost ESP32 node and a local browser dashboard.
+
+RippleGuard watches changes in the wireless signal pattern around a room and turns them into
+simple privacy events such as quiet, movement, entry-like change, and still presence. It is built
+to be cheap, local-first, and easy to trial with commodity ESP32 hardware.
+
+## Safety
+
+Experimental privacy monitor. Not a medical device. Not for diagnosis, treatment, safety-critical
+alerts, or health decisions.
+
+RippleGuard does not image the body, does not scan inside the body, and does not provide health
+measurements. It estimates room-level RF disturbance patterns.
+
+## What It Uses
+
+- ESP32 Wi-Fi RSSI readings
+- Local UDP bridge on a Mac or computer
+- Browser WebSocket dashboard
+- Rolling baseline and noise-floor scoring
+- Local CSV logs for tuning
+
+## What It Can Estimate
+
+- Room quiet
+- Movement likelihood
+- Entry-like wireless pattern change
+- Still presence proxy
+- Protected-area disturbance
+- Placement quality and confidence
+
+## Project Structure
+
+```text
+.
+├── index.html
+├── styles.css
+├── script.js
+├── bridge
+│   ├── rf_bridge.py
+│   └── analyze_rf_log.py
+└── hardware
+    ├── README.md
+    └── esp32-rssi-node
+        └── esp32-rssi-node.ino
+```
+
+## Run The Dashboard
+
+From the project folder:
+
+```bash
+python3 -m http.server 5180 --bind 0.0.0.0
+```
+
+Open on the same computer:
+
+```text
+http://127.0.0.1:5180
+```
+
+Open on iPhone using your computer's local IP:
+
+```text
+http://YOUR_COMPUTER_IP:5180
+```
+
+## Run Live ESP32 Mode
+
+1. Open `hardware/esp32-rssi-node/esp32-rssi-node.ino`.
+2. Enter your Wi-Fi name, Wi-Fi password, and bridge computer IP.
+3. Upload the sketch to an ESP32 using Arduino IDE.
+4. Start the bridge:
+
+```bash
+python3 bridge/rf_bridge.py
+```
+
+5. In the browser app, connect to:
+
+```text
+ws://YOUR_COMPUTER_IP:5006
+```
+
+## Analyze A Trial
+
+The bridge writes local CSV logs in `logs/`. Analyze one with:
+
+```bash
+python3 bridge/analyze_rf_log.py logs/rf-samples-YYYYMMDD-HHMMSS.csv
+```
+
+Use the output to tune placement and thresholds.
+
+## Best Placement
+
+For one ESP32, place it near the Wi-Fi router, doorway, desk, cabinet, or protected area edge.
+It works best when a person crosses through the signal path between the ESP32 and router.
+
+One node can estimate disturbance intensity. Multiple nodes improve zone confidence.

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RippleGuard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Camera-free privacy sensing</p>
+          <h1>RippleGuard</h1>
+          <p class="subhead">Camera-free room change monitor for presence, movement, stillness, and privacy events.</p>
+        </div>
+        <strong id="connectionState" class="state-pill">Simulated</strong>
+      </header>
+
+      <section class="notice">
+        Experimental privacy monitor. Not a medical device. Not for diagnosis, treatment, safety-critical alerts, or health decisions.
+      </section>
+
+      <section class="setup-panel">
+        <div>
+          <span class="pill">How it works</span>
+          <h2>Set the room, learn quiet, then watch for change</h2>
+          <p>
+            Place the ESP32 near the area you care about, leave the room quiet for calibration, then watch how people,
+            doors, and movement disturb the wireless pattern. No camera images are used or stored.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="toggleSimulation" class="button primary" type="button">Pause Simulation</button>
+          <button id="resetBaseline" class="button" type="button">Reset Baseline</button>
+        </div>
+      </section>
+
+      <section class="workflow-panel">
+        <div class="step active">
+          <strong>1</strong>
+          <span>Place ESP32 facing the monitored space.</span>
+        </div>
+        <div class="step active">
+          <strong>2</strong>
+          <span>Keep the room still for 60 seconds.</span>
+        </div>
+        <div class="step">
+          <strong>3</strong>
+          <span>Walk through once to mark the normal path.</span>
+        </div>
+        <div class="step">
+          <strong>4</strong>
+          <span>Use alerts as room-change clues, not safety guarantees.</span>
+        </div>
+      </section>
+
+      <section class="connect-panel">
+        <div>
+          <h2>Optional Live RF Input</h2>
+          <p>Use this later when a local ESP32/RuView bridge streams JSON samples.</p>
+        </div>
+        <label class="socket-row">
+          <span>WebSocket URL</span>
+          <input id="socketUrl" type="text" value="ws://10.0.0.174:5006" inputmode="url" />
+        </label>
+        <div class="actions">
+          <button id="connectSocket" class="button primary" type="button">Connect</button>
+          <button id="disconnectSocket" class="button" type="button">Disconnect</button>
+        </div>
+        <label class="sensitivity-row">
+          <span>Sensitivity</span>
+          <input id="sensitivity" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
+          <strong id="sensitivityValue">Normal</strong>
+        </label>
+      </section>
+
+      <section class="score-grid">
+        <article class="score-card presence-card">
+          <span>Presence</span>
+          <strong id="presenceValue">No</strong>
+          <small id="presenceNote">Waiting for signal pattern.</small>
+        </article>
+        <article class="score-card">
+          <span>Movement</span>
+          <strong id="movementValue">Low</strong>
+          <small id="movementNote">Motion energy from RF disturbance.</small>
+        </article>
+        <article class="score-card">
+          <span>Stillness</span>
+          <strong id="stillnessValue">0s</strong>
+          <small>Time since notable movement.</small>
+        </article>
+        <article class="score-card">
+          <span>Breathing-like rhythm</span>
+          <strong id="breathingValue">Not seen</strong>
+          <small>Periodic motion proxy, not a health measurement.</small>
+        </article>
+        <article class="score-card">
+          <span>Privacy Event</span>
+          <strong id="privacyEventValue">Quiet</strong>
+          <small id="privacyEventNote">Waiting for enough baseline.</small>
+        </article>
+        <article class="score-card">
+          <span>Map Trust</span>
+          <strong id="mapTrustValue">Learning</strong>
+          <small id="mapTrustNote">One node gives intensity; more nodes improve location.</small>
+        </article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>RF Body Interaction Map</h2>
+              <p id="mapCaption">Estimated disturbance intensity. Location improves with multiple ESP32 nodes.</p>
+            </div>
+            <strong id="activityState">Quiet</strong>
+          </div>
+          <div id="heatmap" class="heatmap" aria-label="RF interaction heatmap"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Signal Trend</h2>
+              <p>Movement and breathing-like rhythm over time.</p>
+            </div>
+            <strong id="confidenceValue">0%</strong>
+          </div>
+          <canvas id="trendChart" width="720" height="280"></canvas>
+          <div class="legend">
+            <span><i class="move-dot"></i>Movement</span>
+            <span><i class="breath-dot"></i>Rhythm proxy</span>
+            <span><i class="event-dot"></i>Privacy event</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="table-panel">
+        <h2>Latest Signal Sample</h2>
+        <div class="rows">
+          <div><strong>Node</strong><span id="nodeValue">simulation</span></div>
+          <div><strong>RSSI</strong><span id="rssiValue">-- dBm</span></div>
+          <div><strong>Motion energy</strong><span id="motionEnergyValue">0/100</span></div>
+          <div><strong>Breathing proxy</strong><span id="breathingProxyValue">0.00</span></div>
+          <div><strong>Baseline deviation</strong><span id="deviationValue">0%</span></div>
+          <div><strong>Noise floor</strong><span id="noiseFloorValue">Learning</span></div>
+          <div><strong>Privacy mode</strong><span>No camera. No images. Local-only.</span></div>
+        </div>
+      </section>
+
+      <section class="event-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Privacy Event Log</h2>
+            <p>Short-lived changes are ignored; repeated disturbance becomes an event.</p>
+          </div>
+          <strong id="eventCountValue">0</strong>
+        </div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+
+      <section class="protocol-panel">
+        <h2>Bridge JSON Format</h2>
+        <pre>{
+  "timestamp": 1720000000,
+  "nodeId": "esp32-1",
+  "rssi": -54,
+  "motionEnergy": 42,
+  "breathingProxy": 0.28,
+  "confidence": 76
+}</pre>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

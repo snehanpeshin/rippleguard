@@ -1,0 +1,8 @@
+.DS_Store
+logs/
+bridge/__pycache__/
+*.pyc
+
+# Keep local credential copies out of public repos.
+*.local.ino
+secrets.*
