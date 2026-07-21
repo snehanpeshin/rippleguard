@@ -1,3 +1,5 @@
+import * as THREE from "./vendor/three.module.min.js";
+
 const $ = (id) => document.getElementById(id);
 
 const state = {
@@ -13,7 +15,8 @@ const state = {
   lastEventType: "Quiet",
   lastLoggedAt: 0,
   lastSampleAt: Date.now(),
-  latest: null
+  latest: null,
+  room3d: null
 };
 
 const maxTrend = 120;
@@ -25,6 +28,12 @@ const zoneLayout = {
   Window: { x: 0.5, y: 0.12 },
   Custom: { x: 0.5, y: 0.5 }
 };
+
+const objectLayout = [
+  { name: "Router", x: 0.1, y: 0.12, color: 0x55d98b },
+  { name: "ESP32", x: 0.88, y: 0.16, color: 0x5fb4ff },
+  { name: "Protected", x: 0.76, y: 0.76, color: 0xffc85a }
+];
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -272,6 +281,7 @@ function render(sample) {
 
   renderHeatmap(sample);
   renderZones(sample);
+  renderRoom3D(sample);
   renderTrend();
   renderEventLog();
 }
@@ -344,6 +354,152 @@ function colorForIntensity(intensity) {
   if (intensity > 0.72) return `rgba(255, 105, 120, ${intensity})`;
   if (intensity > 0.48) return `rgba(255, 200, 90, ${intensity})`;
   return `rgba(95, 180, 255, ${intensity})`;
+}
+
+function initRoom3D() {
+  const container = $("room3d");
+  if (!container || state.room3d) return;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0f151a);
+
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
+  camera.position.set(4.8, 5.2, 6.8);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+  const directional = new THREE.DirectionalLight(0xffffff, 1.2);
+  directional.position.set(2, 5, 3);
+  scene.add(directional);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 8),
+    new THREE.MeshStandardMaterial({ color: 0x151b21, roughness: 0.88, metalness: 0.05 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+
+  const grid = new THREE.GridHelper(8, 8, 0x2d3944, 0x2d3944);
+  grid.position.y = 0.012;
+  scene.add(grid);
+
+  const wallMaterial = new THREE.MeshStandardMaterial({
+    color: 0x1d252d,
+    transparent: true,
+    opacity: 0.55,
+    side: THREE.DoubleSide
+  });
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(8, 2.8), wallMaterial);
+  backWall.position.set(0, 1.4, -4);
+  scene.add(backWall);
+  const sideWall = new THREE.Mesh(new THREE.PlaneGeometry(8, 2.8), wallMaterial.clone());
+  sideWall.rotation.y = Math.PI / 2;
+  sideWall.position.set(-4, 1.4, 0);
+  scene.add(sideWall);
+
+  const zoneGroup = new THREE.Group();
+  const objectGroup = new THREE.Group();
+  scene.add(zoneGroup, objectGroup);
+
+  objectLayout.forEach((item) => {
+    const marker = new THREE.Mesh(
+      new THREE.BoxGeometry(0.34, 0.34, 0.34),
+      new THREE.MeshStandardMaterial({ color: item.color, emissive: item.color, emissiveIntensity: 0.18 })
+    );
+    marker.position.set(layoutToWorld(item.x), 0.2, layoutToWorld(item.y));
+    objectGroup.add(marker);
+  });
+
+  state.room3d = {
+    scene,
+    camera,
+    renderer,
+    container,
+    zoneGroup,
+    objectGroup
+  };
+
+  resizeRoom3D();
+  animateRoom3D();
+}
+
+function layoutToWorld(value) {
+  return value * 8 - 4;
+}
+
+function makeZoneColumn(match, activeName) {
+  const layout = zoneLayout[match.name] || zoneLayout.Custom;
+  const height = 0.15 + (match.score / 100) * 2.4;
+  const hot = match.name === activeName;
+  const color = hot ? 0xffc85a : 0xb59cff;
+  const group = new THREE.Group();
+
+  const column = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.22, 0.36, height, 24),
+    new THREE.MeshStandardMaterial({
+      color,
+      emissive: color,
+      emissiveIntensity: hot ? 0.42 : 0.18,
+      transparent: true,
+      opacity: hot ? 0.88 : 0.42
+    })
+  );
+  column.position.y = height / 2;
+  group.add(column);
+
+  const glow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.42 + match.score / 180, 32, 16),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: hot ? 0.16 : 0.08
+    })
+  );
+  glow.position.y = height + 0.22;
+  group.add(glow);
+
+  group.position.set(layoutToWorld(layout.x), 0.02, layoutToWorld(layout.y));
+  return group;
+}
+
+function renderRoom3D(sample) {
+  initRoom3D();
+  const room = state.room3d;
+  if (!room) return;
+
+  const zone = zoneMatch(sample);
+  $("map3dState").textContent = zone.name === "Unknown" ? "Uncalibrated" : zone.name;
+  room.zoneGroup.clear();
+
+  const matches = zone.matches.length
+    ? zone.matches
+    : [{ name: "Custom", score: privacyAnalysis(sample).score }];
+  matches.forEach((match) => {
+    room.zoneGroup.add(makeZoneColumn(match, zone.name));
+  });
+}
+
+function resizeRoom3D() {
+  const room = state.room3d;
+  if (!room) return;
+  const rect = room.container.getBoundingClientRect();
+  const width = Math.max(320, Math.floor(rect.width));
+  const height = Math.max(320, Math.floor(rect.height));
+  room.camera.aspect = width / height;
+  room.camera.updateProjectionMatrix();
+  room.renderer.setSize(width, height, false);
+}
+
+function animateRoom3D() {
+  const room = state.room3d;
+  if (!room) return;
+  room.objectGroup.rotation.y += 0.002;
+  room.renderer.render(room.scene, room.camera);
+  requestAnimationFrame(animateRoom3D);
 }
 
 function renderTrend() {
@@ -492,6 +648,8 @@ $("disconnectSocket").addEventListener("click", () => {
   $("toggleSimulation").textContent = "Pause Simulation";
   setConnectionState("Simulated");
 });
+
+window.addEventListener("resize", resizeRoom3D);
 
 setInterval(() => {
   if (!state.simulation) return;

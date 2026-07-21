@@ -309,6 +309,10 @@ small,
   margin-top: 12px;
 }
 
+.map-3d-panel {
+  grid-column: 1 / -1;
+}
+
 .panel,
 .table-panel,
 .protocol-panel {
@@ -412,6 +416,19 @@ canvas {
   height: 240px;
   border-radius: 8px;
   background: #0f151a;
+}
+
+.room-3d {
+  width: 100%;
+  height: min(58vh, 520px);
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0f151a;
+}
+
+.room-3d canvas {
+  height: 100%;
 }
 
 .legend {
@@ -551,5 +568,10 @@ pre {
 
   .heatmap {
     gap: 4px;
+  }
+
+  .room-3d {
+    min-height: 320px;
+    height: 420px;
   }
 }

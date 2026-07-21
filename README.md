@@ -31,6 +31,7 @@ measurements. It estimates room-level RF disturbance patterns.
 - Protected-area disturbance
 - Placement quality and confidence
 - Calibrated likely-zone map after the user captures room fingerprints
+- 3D room probability view powered by local Three.js
 
 ## Project Structure
 
@@ -107,6 +108,15 @@ captured room fingerprints.
 
 The map then shows the most likely disturbed zone. This is not object imaging like LiDAR; it is a
 probability estimate from wireless signal changes.
+
+## 3D Room View
+
+The 3D map shows a simple room model with router, ESP32, protected-area markers, and live
+disturbance columns. Taller/brighter columns mean the current RF pattern is closer to that
+calibrated zone.
+
+This is not a 3D object scan. With one ESP32 it is best understood as a spatial confidence display.
+For more object-like mapping, use multiple nodes around the room.
 
 ## Best Placement
 

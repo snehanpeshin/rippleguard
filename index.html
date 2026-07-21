@@ -140,6 +140,17 @@
       </section>
 
       <section class="main-grid">
+        <article class="panel map-3d-panel">
+          <div class="panel-head">
+            <div>
+              <h2>3D Room Signal Map</h2>
+              <p>Estimated zone-level disturbance in a simple room model.</p>
+            </div>
+            <strong id="map3dState">Learning</strong>
+          </div>
+          <div id="room3d" class="room-3d" aria-label="3D RF room probability map"></div>
+        </article>
+
         <article class="panel">
           <div class="panel-head">
             <div>
@@ -209,6 +220,6 @@
       </section>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>
