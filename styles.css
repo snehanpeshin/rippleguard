@@ -34,6 +34,7 @@ body {
 .hero,
 .setup-panel,
 .connect-panel,
+.calibration-panel,
 .panel,
 .table-panel,
 .protocol-panel,
@@ -116,7 +117,8 @@ small,
 }
 
 .setup-panel,
-.connect-panel {
+.connect-panel,
+.calibration-panel {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 14px;
@@ -162,12 +164,14 @@ small,
 }
 
 .setup-panel h2,
-.connect-panel h2 {
+.connect-panel h2,
+.calibration-panel h2 {
   margin-top: 8px;
 }
 
 .setup-panel p,
-.connect-panel p {
+.connect-panel p,
+.calibration-panel p {
   margin-top: 8px;
   line-height: 1.45;
 }
@@ -233,9 +237,37 @@ small,
   font-size: 13px;
 }
 
+.zone-controls {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.zone-controls label {
+  display: grid;
+  gap: 6px;
+}
+
+.zone-controls span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.zone-controls select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #0f151a;
+  color: var(--text);
+  font: inherit;
+}
+
 .score-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
@@ -301,6 +333,12 @@ small,
   gap: 6px;
 }
 
+.room-map-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
 .cell {
   aspect-ratio: 1;
   border-radius: 6px;
@@ -310,6 +348,62 @@ small,
 
 .cell.hot {
   transform: scale(0.94);
+}
+
+.zone-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zone-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: 70px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(181, 156, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(11, 15, 18, 0.72);
+  box-shadow: 0 0 calc(30px * var(--zone-strength)) rgba(181, 156, 255, var(--zone-strength));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.zone-marker.active {
+  border-color: rgba(255, 200, 90, 0.9);
+  background: rgba(255, 200, 90, 0.18);
+  box-shadow: 0 0 calc(42px * var(--zone-strength)) rgba(255, 200, 90, var(--zone-strength));
+}
+
+.zone-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.zone-item,
+.empty-zone {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.zone-item strong,
+.zone-item span {
+  display: block;
+}
+
+.zone-item span,
+.empty-zone {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 canvas {
@@ -422,16 +516,19 @@ pre {
   .hero,
   .setup-panel,
   .connect-panel,
+  .calibration-panel,
   .main-grid,
   .workflow-panel {
     grid-template-columns: 1fr;
   }
 
   .score-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .rows {
+  .rows,
+  .zone-list,
+  .zone-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -446,7 +543,9 @@ pre {
   }
 
   .score-grid,
-  .rows {
+  .rows,
+  .zone-list,
+  .zone-controls {
     grid-template-columns: 1fr;
   }
 

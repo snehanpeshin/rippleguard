@@ -47,11 +47,37 @@
         </div>
         <div class="step">
           <strong>3</strong>
-          <span>Walk through once to mark the normal path.</span>
+          <span>Stand in each zone and tap Capture.</span>
         </div>
         <div class="step">
           <strong>4</strong>
-          <span>Use alerts as room-change clues, not safety guarantees.</span>
+          <span>Watch likely zone changes, not exact object shapes.</span>
+        </div>
+      </section>
+
+      <section class="calibration-panel">
+        <div>
+          <span class="pill">Room map</span>
+          <h2>Teach RippleGuard the monitored zones</h2>
+          <p>
+            Move to a zone, stay there for a few seconds, then capture its wireless fingerprint.
+            This creates a LiDAR-like zone map without cameras, but it is still an estimate.
+          </p>
+        </div>
+        <div class="zone-controls">
+          <label>
+            <span>Zone</span>
+            <select id="zoneSelect">
+              <option value="Door">Door</option>
+              <option value="Desk">Desk</option>
+              <option value="Bed">Bed</option>
+              <option value="Cabinet">Cabinet</option>
+              <option value="Window">Window</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </label>
+          <button id="captureZone" class="button primary" type="button">Capture Zone</button>
+          <button id="clearZones" class="button" type="button">Clear Zones</button>
         </div>
       </section>
 
@@ -106,6 +132,11 @@
           <strong id="mapTrustValue">Learning</strong>
           <small id="mapTrustNote">One node gives intensity; more nodes improve location.</small>
         </article>
+        <article class="score-card">
+          <span>Likely Zone</span>
+          <strong id="likelyZoneValue">Unknown</strong>
+          <small id="likelyZoneNote">Capture zones to improve this.</small>
+        </article>
       </section>
 
       <section class="main-grid">
@@ -117,7 +148,11 @@
             </div>
             <strong id="activityState">Quiet</strong>
           </div>
-          <div id="heatmap" class="heatmap" aria-label="RF interaction heatmap"></div>
+          <div class="room-map-shell">
+            <div id="heatmap" class="heatmap" aria-label="RF interaction heatmap"></div>
+            <div id="zoneOverlay" class="zone-overlay" aria-label="Calibrated zone overlay"></div>
+          </div>
+          <div id="zoneList" class="zone-list"></div>
         </article>
 
         <article class="panel">

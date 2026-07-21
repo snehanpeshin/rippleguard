@@ -8,6 +8,7 @@ const state = {
   baseline: [],
   trend: [],
   events: [],
+  zones: loadZones(),
   eventStreak: 0,
   lastEventType: "Quiet",
   lastLoggedAt: 0,
@@ -16,6 +17,14 @@ const state = {
 };
 
 const maxTrend = 120;
+const zoneLayout = {
+  Door: { x: 0.18, y: 0.24 },
+  Desk: { x: 0.75, y: 0.28 },
+  Bed: { x: 0.28, y: 0.76 },
+  Cabinet: { x: 0.76, y: 0.76 },
+  Window: { x: 0.5, y: 0.12 },
+  Custom: { x: 0.5, y: 0.5 }
+};
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -39,6 +48,56 @@ function sensitivityFactor() {
 
 function nodeCount() {
   return new Set(state.trend.map((item) => item.nodeId)).size || 1;
+}
+
+function loadZones() {
+  try {
+    return JSON.parse(localStorage.getItem("rippleguardZones") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveZones() {
+  localStorage.setItem("rippleguardZones", JSON.stringify(state.zones));
+}
+
+function fingerprintFromSamples(samples) {
+  const usable = samples.length ? samples : state.latest ? [state.latest] : [];
+  const rssiValues = usable.map((item) => item.rssi).filter((value) => Number.isFinite(value));
+  const motionValues = usable.map((item) => item.motionEnergy).filter((value) => Number.isFinite(value));
+  const breathValues = usable.map((item) => item.breathingProxy).filter((value) => Number.isFinite(value));
+  const confidenceValues = usable.map((item) => item.confidence).filter((value) => Number.isFinite(value));
+
+  return {
+    rssi: rssiValues.length ? mean(rssiValues) : null,
+    motionEnergy: mean(motionValues),
+    breathingProxy: mean(breathValues),
+    confidence: mean(confidenceValues)
+  };
+}
+
+function zoneMatch(sample) {
+  if (!state.zones.length) {
+    return { name: "Unknown", score: 0, matches: [] };
+  }
+
+  const matches = state.zones.map((zone) => {
+    const rssiDistance = sample.rssi == null || zone.fingerprint.rssi == null
+      ? 8
+      : Math.abs(sample.rssi - zone.fingerprint.rssi);
+    const motionDistance = Math.abs(sample.motionEnergy - zone.fingerprint.motionEnergy) / 10;
+    const rhythmDistance = Math.abs(sample.breathingProxy - zone.fingerprint.breathingProxy) * 8;
+    const distance = rssiDistance * 0.58 + motionDistance * 0.32 + rhythmDistance * 0.1;
+    const score = clamp(100 - distance * 12, 0, 100);
+    return { ...zone, score };
+  }).sort((a, b) => b.score - a.score);
+
+  return {
+    name: matches[0]?.name || "Unknown",
+    score: matches[0]?.score || 0,
+    matches
+  };
 }
 
 function pushTrend(sample) {
@@ -180,7 +239,8 @@ function render(sample) {
   const deviation = baselineMean ? ((sample.motionEnergy - baselineMean) / baselineMean) * 100 : 0;
   const analysis = privacyAnalysis(sample);
   const nodes = nodeCount();
-  const mapTrust = nodes >= 3 ? "Good" : nodes === 2 ? "Fair" : "Basic";
+  const zone = zoneMatch(sample);
+  const mapTrust = state.zones.length >= 3 ? "Zone" : nodes >= 3 ? "Good" : nodes === 2 ? "Fair" : "Basic";
 
   $("presenceValue").textContent = present ? "Yes" : "No";
   $("presenceNote").textContent = present ? "Signal disturbance looks occupied." : "No stable presence pattern yet.";
@@ -192,9 +252,15 @@ function render(sample) {
   $("privacyEventValue").textContent = analysis.type;
   $("privacyEventNote").textContent = analysis.note;
   $("mapTrustValue").textContent = mapTrust;
-  $("mapTrustNote").textContent = nodes >= 3
+  $("mapTrustNote").textContent = state.zones.length >= 3
+    ? `${state.zones.length} calibrated zones. Showing likely zone.`
+    : nodes >= 3
     ? `${nodes} nodes seen. Zone estimate is stronger.`
     : `${nodes} node seen. Treat map as intensity, not exact position.`;
+  $("likelyZoneValue").textContent = zone.name;
+  $("likelyZoneNote").textContent = zone.score > 55
+    ? `${Math.round(zone.score)}% match to captured RF fingerprint.`
+    : "Capture more zones or repeat calibration.";
   $("activityState").textContent = activityLabel(sample);
   $("confidenceValue").textContent = `${Math.round(sample.confidence)}%`;
   $("nodeValue").textContent = sample.nodeId;
@@ -205,6 +271,7 @@ function render(sample) {
   $("noiseFloorValue").textContent = state.baseline.length < 40 ? "Learning" : `${analysis.noise.toFixed(1)} RF units`;
 
   renderHeatmap(sample);
+  renderZones(sample);
   renderTrend();
   renderEventLog();
 }
@@ -213,16 +280,23 @@ function renderHeatmap(sample) {
   const root = $("heatmap");
   root.innerHTML = "";
   const analysis = privacyAnalysis(sample);
+  const zone = zoneMatch(sample);
+  const focus = zone.matches?.[0];
   const rssiShift = sample.rssi == null ? 0 : clamp((sample.rssi + 82) / 36, 0, 1);
-  const sourceX = 3.5 + Math.sin((state.tick + rssiShift * 18) / 12) * (nodeCount() > 1 ? 2.4 : 1.2);
-  const sourceY = 3.5 + Math.cos((state.tick + sample.motionEnergy / 7) / 16) * (nodeCount() > 1 ? 2.4 : 1.2);
+  const layout = focus ? zoneLayout[focus.name] || zoneLayout.Custom : null;
+  const sourceX = layout
+    ? layout.x * 7
+    : 3.5 + Math.sin((state.tick + rssiShift * 18) / 12) * (nodeCount() > 1 ? 2.4 : 1.2);
+  const sourceY = layout
+    ? layout.y * 7
+    : 3.5 + Math.cos((state.tick + sample.motionEnergy / 7) / 16) * (nodeCount() > 1 ? 2.4 : 1.2);
 
   for (let row = 0; row < 8; row += 1) {
     for (let col = 0; col < 8; col += 1) {
       const distance = Math.hypot(col - sourceX, row - sourceY);
       const ripple = Math.sin(state.tick / 5 + row * 0.8 + col * 0.5);
       const intensity = clamp(
-        0.1 + analysis.score / 150 + sample.breathingProxy * 0.16 + ripple * 0.06 - distance * 0.065,
+        0.08 + analysis.score / 160 + (focus?.score || 0) / 230 + sample.breathingProxy * 0.14 + ripple * 0.05 - distance * 0.085,
         0.08,
         0.96
       );
@@ -232,6 +306,38 @@ function renderHeatmap(sample) {
       root.appendChild(cell);
     }
   }
+}
+
+function renderZones(sample) {
+  const overlay = $("zoneOverlay");
+  const list = $("zoneList");
+  const zone = zoneMatch(sample);
+  overlay.innerHTML = "";
+  list.innerHTML = "";
+
+  if (!state.zones.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-zone";
+    empty.textContent = "No zones captured yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  zone.matches.forEach((match) => {
+    const layout = zoneLayout[match.name] || zoneLayout.Custom;
+    const marker = document.createElement("div");
+    marker.className = `zone-marker${match.name === zone.name ? " active" : ""}`;
+    marker.style.left = `${layout.x * 100}%`;
+    marker.style.top = `${layout.y * 100}%`;
+    marker.style.setProperty("--zone-strength", `${clamp(match.score / 100, 0.12, 0.95)}`);
+    marker.textContent = match.name;
+    overlay.appendChild(marker);
+
+    const item = document.createElement("div");
+    item.className = "zone-item";
+    item.innerHTML = `<strong>${match.name}</strong><span>${Math.round(match.score)}% match</span>`;
+    list.appendChild(item);
+  });
 }
 
 function colorForIntensity(intensity) {
@@ -350,6 +456,27 @@ $("resetBaseline").addEventListener("click", () => {
   state.eventStreak = 0;
   state.lastEventType = "Quiet";
   state.lastLoggedAt = 0;
+});
+
+$("captureZone").addEventListener("click", () => {
+  const name = $("zoneSelect").value;
+  const recent = state.trend.slice(-12);
+  const fingerprint = fingerprintFromSamples(recent);
+  const zone = {
+    name,
+    fingerprint,
+    capturedAt: Date.now()
+  };
+  state.zones = state.zones.filter((item) => item.name !== name);
+  state.zones.push(zone);
+  saveZones();
+  if (state.latest) render(state.latest);
+});
+
+$("clearZones").addEventListener("click", () => {
+  state.zones = [];
+  saveZones();
+  if (state.latest) render(state.latest);
 });
 
 $("sensitivity").addEventListener("input", () => {

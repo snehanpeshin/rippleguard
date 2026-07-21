@@ -30,6 +30,7 @@ measurements. It estimates room-level RF disturbance patterns.
 - Still presence proxy
 - Protected-area disturbance
 - Placement quality and confidence
+- Calibrated likely-zone map after the user captures room fingerprints
 
 ## Project Structure
 
@@ -93,6 +94,19 @@ python3 bridge/analyze_rf_log.py logs/rf-samples-YYYYMMDD-HHMMSS.csv
 ```
 
 Use the output to tune placement and thresholds.
+
+## Calibrated Zone Map
+
+RippleGuard can approximate where disturbance is happening by comparing the live RF pattern with
+captured room fingerprints.
+
+1. Keep the room quiet and reset the baseline.
+2. Stand or move in a zone such as Door, Desk, Bed, Cabinet, or Window.
+3. Tap Capture Zone.
+4. Repeat for a few zones.
+
+The map then shows the most likely disturbed zone. This is not object imaging like LiDAR; it is a
+probability estimate from wireless signal changes.
 
 ## Best Placement
 
