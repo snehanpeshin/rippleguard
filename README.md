@@ -48,17 +48,29 @@ measurements. It estimates room-level RF disturbance patterns.
 ├── icons
 │   └── rippleguard-icon.svg
 ├── docs
+│   ├── app
+│   │   └── rippleguard-app-blueprint.md
 │   └── device
 │       ├── device-design.md
 │       ├── industrial-design.md
+│       ├── ripplenode-one-blueprint.svg
 │       └── ripplenode-one-brief.md
 ├── bridge
 │   ├── rf_bridge.py
 │   └── analyze_rf_log.py
-└── hardware
+├── hardware
     ├── README.md
     └── esp32-rssi-node
         └── esp32-rssi-node.ino
+└── ios
+    └── RippleGuard
+        ├── BridgeSettings.swift
+        ├── ContentView.swift
+        ├── Info.plist
+        ├── PrivacyInfo.xcprivacy
+        ├── RippleGuardApp.swift
+        ├── RippleGuardWebView.swift
+        └── README.md
 ```
 
 ## Run The Dashboard
@@ -146,8 +158,27 @@ See:
 ```text
 docs/device/device-design.md
 docs/device/industrial-design.md
+docs/device/ripplenode-one-blueprint.svg
 docs/device/ripplenode-one-brief.md
+docs/app/rippleguard-app-blueprint.md
 ```
 
 Recommended first build: USB-powered ESP32 module, one LED, one calibration button, plastic
 enclosure, and careful antenna keepout.
+
+## Product App Blueprint
+
+The app flow is documented in:
+
+```text
+docs/app/rippleguard-app-blueprint.md
+```
+
+The main experience is already available as the installable browser app at `app.html`, with demo
+mode and live RippleNode One bridge mode.
+
+The first native iPhone prototype scaffold is in:
+
+```text
+ios/RippleGuard
+```
