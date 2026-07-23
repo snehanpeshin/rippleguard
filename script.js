@@ -629,6 +629,12 @@ function configureInstallButton() {
   });
 }
 
+function configureSocketDefault() {
+  const input = $("socketUrl");
+  if (!input || !window.location.hostname) return;
+  input.value = `ws://${window.location.hostname}:5006`;
+}
+
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   state.installPrompt = event;
@@ -692,6 +698,7 @@ $("disconnectSocket").addEventListener("click", () => {
 window.addEventListener("resize", resizeRoom3D);
 registerServiceWorker();
 configureInstallButton();
+configureSocketDefault();
 
 setInterval(() => {
   if (!state.simulation) return;
