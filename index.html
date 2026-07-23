@@ -4,241 +4,165 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0f12" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="RippleGuard" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>RippleGuard</title>
+    <meta
+      name="description"
+      content="RippleNode One is a low-cost camera-free RF privacy sensor for RippleGuard."
+    />
+    <title>RippleNode One</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icons/rippleguard-icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="icons/rippleguard-icon.svg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <main class="app">
-      <header class="hero">
-        <div>
-          <p class="eyebrow">Camera-free privacy sensing</p>
-          <h1>RippleGuard</h1>
-          <p class="subhead">Camera-free room change monitor for presence, movement, stillness, and privacy events.</p>
-        </div>
-        <strong id="connectionState" class="state-pill">Simulated</strong>
-      </header>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <img src="icons/rippleguard-icon.svg" alt="" />
+        <span>RippleNode One</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#device">Device</a>
+        <a href="#app">App</a>
+        <a href="#build">Build</a>
+        <a class="nav-button" href="app.html">Open Demo</a>
+      </nav>
+    </header>
 
-      <section class="notice">
-        Experimental privacy monitor. Not a medical device. Not for diagnosis, treatment, safety-critical alerts, or health decisions.
-      </section>
-
-      <section class="app-install-panel">
-        <div>
-          <span class="pill">Phone app mode</span>
-          <h2>Install RippleGuard on iPhone</h2>
-          <p>
-            Open this page in Safari, tap Share, then Add to Home Screen. It launches full-screen
-            and reconnects to RippleNode One when your local bridge is running.
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Camera-free RF privacy sensing</p>
+          <h1>Room awareness without cameras.</h1>
+          <p class="lead">
+            RippleNode One is a small Wi-Fi signal sensor that helps RippleGuard notice room
+            presence, movement, and protected-zone disturbance using local wireless pattern changes.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="app.html">Try the demo app</a>
+            <a class="button" href="#device">See the device</a>
+          </div>
+          <p class="safety">
+            Experimental privacy monitor. Not a medical device. Not for diagnosis, treatment,
+            safety-critical alerts, or health decisions.
           </p>
         </div>
-        <button id="installApp" class="button primary" type="button">Install App</button>
+
+        <div class="device-stage" aria-label="RippleNode One product visualization">
+          <div class="signal-ring ring-one"></div>
+          <div class="signal-ring ring-two"></div>
+          <div class="signal-ring ring-three"></div>
+          <div class="device-card">
+            <div class="device-light"></div>
+            <div class="device-face">
+              <span></span>
+              <strong>RippleNode One</strong>
+            </div>
+            <div class="usb-port"></div>
+          </div>
+          <div class="room-line router">Router</div>
+          <div class="room-line zone">Protected zone</div>
+        </div>
       </section>
 
-      <section class="setup-panel">
+      <section class="proof-grid" aria-label="Core benefits">
+        <article>
+          <strong>No camera</strong>
+          <span>Designed for spaces where visual monitoring feels invasive.</span>
+        </article>
+        <article>
+          <strong>Low cost</strong>
+          <span>Starts with commodity ESP32-class hardware and USB power.</span>
+        </article>
+        <article>
+          <strong>Local first</strong>
+          <span>Streams room-signal summaries to your local RippleGuard app.</span>
+        </article>
+      </section>
+
+      <section id="device" class="section split">
         <div>
-          <span class="pill">How it works</span>
-          <h2>Set the room, learn quiet, then watch for change</h2>
+          <p class="eyebrow">The device</p>
+          <h2>A tiny node for one room or one protected area.</h2>
+        </div>
+        <div class="content-stack">
           <p>
-            Place RippleNode One near the area you care about, leave the room quiet for calibration, then watch how people,
-            doors, and movement disturb the wireless pattern. No camera images are used or stored.
+            Place RippleNode One near a router, doorway, desk, cabinet, or other area you care
+            about. When a person crosses the wireless path, the signal pattern changes. The app
+            turns that change into simple privacy events.
           </p>
-        </div>
-        <div class="actions">
-          <button id="toggleSimulation" class="button primary" type="button">Pause Simulation</button>
-          <button id="resetBaseline" class="button" type="button">Reset Baseline</button>
-        </div>
-      </section>
-
-      <section class="workflow-panel">
-        <div class="step active">
-          <strong>1</strong>
-          <span>Place RippleNode One facing the monitored space.</span>
-        </div>
-        <div class="step active">
-          <strong>2</strong>
-          <span>Keep the room still for 60 seconds.</span>
-        </div>
-        <div class="step">
-          <strong>3</strong>
-          <span>Stand in each zone and tap Capture.</span>
-        </div>
-        <div class="step">
-          <strong>4</strong>
-          <span>Watch likely zone changes, not exact object shapes.</span>
+          <div class="spec-list">
+            <div><strong>Power</strong><span>USB-C, no battery in v1</span></div>
+            <div><strong>Radio</strong><span>ESP32 Wi-Fi RSSI first, CSI later</span></div>
+            <div><strong>Controls</strong><span>One setup button, one status light</span></div>
+            <div><strong>Case</strong><span>Plastic puck with clear antenna side</span></div>
+          </div>
         </div>
       </section>
 
-      <section class="calibration-panel">
-        <div>
-          <span class="pill">Room map</span>
-          <h2>Teach RippleGuard the monitored zones</h2>
-          <p>
-            Move to a zone, stay there for a few seconds, then capture its wireless fingerprint.
-            This creates a LiDAR-like zone map without cameras, but it is still an estimate.
-          </p>
+      <section id="app" class="section app-section">
+        <div class="section-head">
+          <p class="eyebrow">The app</p>
+          <h2>RippleGuard turns signal changes into understandable room events.</h2>
         </div>
-        <div class="zone-controls">
-          <label>
-            <span>Zone</span>
-            <select id="zoneSelect">
-              <option value="Door">Door</option>
-              <option value="Desk">Desk</option>
-              <option value="Bed">Bed</option>
-              <option value="Cabinet">Cabinet</option>
-              <option value="Window">Window</option>
-              <option value="Custom">Custom</option>
-            </select>
-          </label>
-          <button id="captureZone" class="button primary" type="button">Capture Zone</button>
-          <button id="clearZones" class="button" type="button">Clear Zones</button>
-        </div>
-      </section>
-
-      <section class="connect-panel">
-        <div>
-          <h2>Optional Live RF Input</h2>
-          <p>Use this when RippleNode One streams local RF samples through the bridge.</p>
-        </div>
-        <label class="socket-row">
-          <span>WebSocket URL</span>
-          <input id="socketUrl" type="text" value="ws://10.0.0.174:5006" inputmode="url" />
-        </label>
-        <div class="actions">
-          <button id="connectSocket" class="button primary" type="button">Connect</button>
-          <button id="disconnectSocket" class="button" type="button">Disconnect</button>
-        </div>
-        <label class="sensitivity-row">
-          <span>Sensitivity</span>
-          <input id="sensitivity" type="range" min="0.7" max="1.6" step="0.1" value="1.0" />
-          <strong id="sensitivityValue">Normal</strong>
-        </label>
-      </section>
-
-      <section class="score-grid">
-        <article class="score-card presence-card">
-          <span>Presence</span>
-          <strong id="presenceValue">No</strong>
-          <small id="presenceNote">Waiting for signal pattern.</small>
-        </article>
-        <article class="score-card">
-          <span>Movement</span>
-          <strong id="movementValue">Low</strong>
-          <small id="movementNote">Motion energy from RF disturbance.</small>
-        </article>
-        <article class="score-card">
-          <span>Stillness</span>
-          <strong id="stillnessValue">0s</strong>
-          <small>Time since notable movement.</small>
-        </article>
-        <article class="score-card">
-          <span>Breathing-like rhythm</span>
-          <strong id="breathingValue">Not seen</strong>
-          <small>Periodic motion proxy, not a health measurement.</small>
-        </article>
-        <article class="score-card">
-          <span>Privacy Event</span>
-          <strong id="privacyEventValue">Quiet</strong>
-          <small id="privacyEventNote">Waiting for enough baseline.</small>
-        </article>
-        <article class="score-card">
-          <span>Map Trust</span>
-          <strong id="mapTrustValue">Learning</strong>
-          <small id="mapTrustNote">One node gives intensity; more nodes improve location.</small>
-        </article>
-        <article class="score-card">
-          <span>Likely Zone</span>
-          <strong id="likelyZoneValue">Unknown</strong>
-          <small id="likelyZoneNote">Capture zones to improve this.</small>
-        </article>
-      </section>
-
-      <section class="main-grid">
-        <article class="panel map-3d-panel">
-          <div class="panel-head">
-            <div>
-              <h2>3D Room Signal Map</h2>
-              <p>Estimated zone-level disturbance in a simple room model.</p>
+        <div class="app-preview">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="screen-row">
+                <span>Privacy Event</span>
+                <strong>Movement</strong>
+              </div>
+              <div class="screen-map">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="screen-row small">
+                <span>Likely Zone</span>
+                <strong>Door 72%</strong>
+              </div>
             </div>
-            <strong id="map3dState">Learning</strong>
           </div>
-          <div id="room3d" class="room-3d" aria-label="3D RF room probability map"></div>
-        </article>
-
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>RF Body Interaction Map</h2>
-              <p id="mapCaption">Estimated disturbance intensity. Location improves with multiple RippleNode devices.</p>
-            </div>
-            <strong id="activityState">Quiet</strong>
+          <div class="feature-list">
+            <article>
+              <h3>3D probability map</h3>
+              <p>Shows likely room zones from captured RF fingerprints.</p>
+            </article>
+            <article>
+              <h3>Privacy event log</h3>
+              <p>Ignores short noise and records sustained changes.</p>
+            </article>
+            <article>
+              <h3>Installable demo</h3>
+              <p>Open in Safari, add to Home Screen, and run full-screen.</p>
+            </article>
           </div>
-          <div class="room-map-shell">
-            <div id="heatmap" class="heatmap" aria-label="RF interaction heatmap"></div>
-            <div id="zoneOverlay" class="zone-overlay" aria-label="Calibrated zone overlay"></div>
-          </div>
-          <div id="zoneList" class="zone-list"></div>
-        </article>
-
-        <article class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>Signal Trend</h2>
-              <p>Movement and breathing-like rhythm over time.</p>
-            </div>
-            <strong id="confidenceValue">0%</strong>
-          </div>
-          <canvas id="trendChart" width="720" height="280"></canvas>
-          <div class="legend">
-            <span><i class="move-dot"></i>Movement</span>
-            <span><i class="breath-dot"></i>Rhythm proxy</span>
-            <span><i class="event-dot"></i>Privacy event</span>
-          </div>
-        </article>
-      </section>
-
-      <section class="table-panel">
-        <h2>Latest Signal Sample</h2>
-        <div class="rows">
-          <div><strong>Node</strong><span id="nodeValue">simulation</span></div>
-          <div><strong>RSSI</strong><span id="rssiValue">-- dBm</span></div>
-          <div><strong>Motion energy</strong><span id="motionEnergyValue">0/100</span></div>
-          <div><strong>Breathing proxy</strong><span id="breathingProxyValue">0.00</span></div>
-          <div><strong>Baseline deviation</strong><span id="deviationValue">0%</span></div>
-          <div><strong>Noise floor</strong><span id="noiseFloorValue">Learning</span></div>
-          <div><strong>Privacy mode</strong><span>No camera. No images. Local-only.</span></div>
         </div>
       </section>
 
-      <section class="event-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Privacy Event Log</h2>
-            <p>Short-lived changes are ignored; repeated disturbance becomes an event.</p>
-          </div>
-          <strong id="eventCountValue">0</strong>
+      <section id="build" class="section build-section">
+        <div class="section-head">
+          <p class="eyebrow">Prototype path</p>
+          <h2>Designed to move from bench prototype to pilot device.</h2>
         </div>
-        <div id="eventLog" class="event-log"></div>
+        <div class="timeline">
+          <article><span>01</span><strong>ESP32 dev board</strong><p>Validate RF disturbance in real rooms.</p></article>
+          <article><span>02</span><strong>RippleNode One PCB</strong><p>USB-C, status LED, setup button, antenna keepout.</p></article>
+          <article><span>03</span><strong>Pilot enclosure</strong><p>Small plastic puck or rounded rectangle near router/doorway.</p></article>
+          <article><span>04</span><strong>Multi-node kit</strong><p>Add better zone confidence with two to four nodes.</p></article>
+        </div>
       </section>
 
-      <section class="protocol-panel">
-        <h2>Bridge JSON Format</h2>
-        <pre>{
-  "timestamp": 1720000000,
-  "nodeId": "ripplenode-one",
-  "rssi": -54,
-  "motionEnergy": 42,
-  "breathingProxy": 0.28,
-  "confidence": 76
-}</pre>
+      <section class="cta">
+        <h2>Try the working prototype now.</h2>
+        <p>
+          The demo runs locally and includes simulated mode, live bridge mode, zone calibration,
+          event scoring, and a 3D room probability map.
+        </p>
+        <a class="button primary" href="app.html">Open RippleGuard demo</a>
       </section>
     </main>
 
-    <script type="module" src="script.js"></script>
+    <footer>
+      <span>RippleNode One</span>
+      <a href="https://github.com/snehanpeshin/rippleguard">GitHub</a>
+      <a href="docs/device/device-design.md">Device design</a>
+    </footer>
   </body>
 </html>

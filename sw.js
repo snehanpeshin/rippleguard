@@ -1,7 +1,9 @@
-const CACHE_NAME = "rippleguard-app-v2";
+const CACHE_NAME = "rippleguard-app-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./app.html",
+  "./site.css",
   "./styles.css",
   "./script.js",
   "./manifest.webmanifest",

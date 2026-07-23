@@ -50,6 +50,7 @@ measurements. It estimates room-level RF disturbance patterns.
 ├── docs
 │   └── device
 │       ├── device-design.md
+│       ├── industrial-design.md
 │       └── ripplenode-one-brief.md
 ├── bridge
 │   ├── rf_bridge.py
@@ -144,6 +145,8 @@ See:
 
 ```text
 docs/device/device-design.md
+docs/device/industrial-design.md
+docs/device/ripplenode-one-brief.md
 ```
 
 Recommended first build: USB-powered ESP32 module, one LED, one calibration button, plastic

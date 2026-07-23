@@ -2,7 +2,7 @@
   "name": "RippleGuard",
   "short_name": "RippleGuard",
   "description": "Camera-free RF privacy sensing with the RippleNode One room device.",
-  "start_url": "./index.html",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

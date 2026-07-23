@@ -21,6 +21,7 @@ const state = {
 };
 
 const maxTrend = 120;
+const bridgeOnlyNode = "bridge";
 const zoneLayout = {
   Door: { x: 0.18, y: 0.24 },
   Desk: { x: 0.75, y: 0.28 },
@@ -145,6 +146,21 @@ function normalizeIncoming(raw) {
 }
 
 function processSample(sample) {
+  if (sample.nodeId === bridgeOnlyNode && sample.confidence === 0) {
+    state.latest = sample;
+    state.lastSampleAt = Date.now();
+    setConnectionState("Bridge ready");
+    $("privacyEventValue").textContent = "Waiting";
+    $("privacyEventNote").textContent = "Bridge connected. Waiting for RippleNode One samples.";
+    $("nodeValue").textContent = "bridge";
+    $("rssiValue").textContent = "-- dBm";
+    $("motionEnergyValue").textContent = "0/100";
+    $("breathingProxyValue").textContent = "0.00";
+    $("deviationValue").textContent = "0%";
+    $("noiseFloorValue").textContent = "Waiting";
+    return;
+  }
+
   state.latest = sample;
   state.lastSampleAt = Date.now();
   const quietEnough = sample.motionEnergy < 34 && sample.confidence >= 35;
