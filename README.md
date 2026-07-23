@@ -1,10 +1,13 @@
-# RippleGuard
+# RippleGuard + RippleNode One
 
-Camera-free RF privacy sensing using a low-cost ESP32 node and a local browser dashboard.
+Camera-free RF privacy sensing using the low-cost **RippleNode One** device and a local
+RippleGuard app dashboard.
 
 RippleGuard watches changes in the wireless signal pattern around a room and turns them into
 simple privacy events such as quiet, movement, entry-like change, and still presence. It is built
 to be cheap, local-first, and easy to trial with commodity ESP32 hardware.
+
+**RippleGuard** is the app and sensing platform. **RippleNode One** is the first physical device.
 
 ## Safety
 
@@ -16,7 +19,7 @@ measurements. It estimates room-level RF disturbance patterns.
 
 ## What It Uses
 
-- ESP32 Wi-Fi RSSI readings
+- RippleNode One ESP32 Wi-Fi RSSI readings
 - Local UDP bridge on a Mac or computer
 - Browser WebSocket dashboard
 - Rolling baseline and noise-floor scoring
@@ -40,6 +43,14 @@ measurements. It estimates room-level RF disturbance patterns.
 ├── index.html
 ├── styles.css
 ├── script.js
+├── manifest.webmanifest
+├── sw.js
+├── icons
+│   └── rippleguard-icon.svg
+├── docs
+│   └── device
+│       ├── device-design.md
+│       └── ripplenode-one-brief.md
 ├── bridge
 │   ├── rf_bridge.py
 │   └── analyze_rf_log.py
@@ -69,11 +80,11 @@ Open on iPhone using your computer's local IP:
 http://YOUR_COMPUTER_IP:5180
 ```
 
-## Run Live ESP32 Mode
+## Run Live RippleNode One Mode
 
 1. Open `hardware/esp32-rssi-node/esp32-rssi-node.ino`.
 2. Enter your Wi-Fi name, Wi-Fi password, and bridge computer IP.
-3. Upload the sketch to an ESP32 using Arduino IDE.
+3. Upload the sketch to the RippleNode One prototype using Arduino IDE.
 4. Start the bridge:
 
 ```bash
@@ -111,16 +122,29 @@ probability estimate from wireless signal changes.
 
 ## 3D Room View
 
-The 3D map shows a simple room model with router, ESP32, protected-area markers, and live
+The 3D map shows a simple room model with router, RippleNode One, protected-area markers, and live
 disturbance columns. Taller/brighter columns mean the current RF pattern is closer to that
 calibrated zone.
 
-This is not a 3D object scan. With one ESP32 it is best understood as a spatial confidence display.
+This is not a 3D object scan. With one RippleNode One device it is best understood as a spatial confidence display.
 For more object-like mapping, use multiple nodes around the room.
 
 ## Best Placement
 
-For one ESP32, place it near the Wi-Fi router, doorway, desk, cabinet, or protected area edge.
-It works best when a person crosses through the signal path between the ESP32 and router.
+For one RippleNode One device, place it near the Wi-Fi router, doorway, desk, cabinet, or protected area edge.
+It works best when a person crosses through the signal path between RippleNode One and router.
 
 One node can estimate disturbance intensity. Multiple nodes improve zone confidence.
+
+## Device Design
+
+The first hardware product is named **RippleNode One**.
+
+See:
+
+```text
+docs/device/device-design.md
+```
+
+Recommended first build: USB-powered ESP32 module, one LED, one calibration button, plastic
+enclosure, and careful antenna keepout.

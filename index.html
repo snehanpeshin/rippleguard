@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RippleGuard" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>RippleGuard</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/rippleguard-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/rippleguard-icon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -21,12 +28,24 @@
         Experimental privacy monitor. Not a medical device. Not for diagnosis, treatment, safety-critical alerts, or health decisions.
       </section>
 
+      <section class="app-install-panel">
+        <div>
+          <span class="pill">Phone app mode</span>
+          <h2>Install RippleGuard on iPhone</h2>
+          <p>
+            Open this page in Safari, tap Share, then Add to Home Screen. It launches full-screen
+            and reconnects to RippleNode One when your local bridge is running.
+          </p>
+        </div>
+        <button id="installApp" class="button primary" type="button">Install App</button>
+      </section>
+
       <section class="setup-panel">
         <div>
           <span class="pill">How it works</span>
           <h2>Set the room, learn quiet, then watch for change</h2>
           <p>
-            Place the ESP32 near the area you care about, leave the room quiet for calibration, then watch how people,
+            Place RippleNode One near the area you care about, leave the room quiet for calibration, then watch how people,
             doors, and movement disturb the wireless pattern. No camera images are used or stored.
           </p>
         </div>
@@ -39,7 +58,7 @@
       <section class="workflow-panel">
         <div class="step active">
           <strong>1</strong>
-          <span>Place ESP32 facing the monitored space.</span>
+          <span>Place RippleNode One facing the monitored space.</span>
         </div>
         <div class="step active">
           <strong>2</strong>
@@ -84,7 +103,7 @@
       <section class="connect-panel">
         <div>
           <h2>Optional Live RF Input</h2>
-          <p>Use this later when a local ESP32/RuView bridge streams JSON samples.</p>
+          <p>Use this when RippleNode One streams local RF samples through the bridge.</p>
         </div>
         <label class="socket-row">
           <span>WebSocket URL</span>
@@ -155,7 +174,7 @@
           <div class="panel-head">
             <div>
               <h2>RF Body Interaction Map</h2>
-              <p id="mapCaption">Estimated disturbance intensity. Location improves with multiple ESP32 nodes.</p>
+              <p id="mapCaption">Estimated disturbance intensity. Location improves with multiple RippleNode devices.</p>
             </div>
             <strong id="activityState">Quiet</strong>
           </div>
@@ -211,7 +230,7 @@
         <h2>Bridge JSON Format</h2>
         <pre>{
   "timestamp": 1720000000,
-  "nodeId": "esp32-1",
+  "nodeId": "ripplenode-one",
   "rssi": -54,
   "motionEnergy": 42,
   "breathingProxy": 0.28,

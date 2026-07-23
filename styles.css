@@ -32,6 +32,7 @@ body {
 }
 
 .hero,
+.app-install-panel,
 .setup-panel,
 .connect-panel,
 .calibration-panel,
@@ -117,6 +118,7 @@ small,
 }
 
 .setup-panel,
+.app-install-panel,
 .connect-panel,
 .calibration-panel {
   display: grid;
@@ -164,12 +166,14 @@ small,
 }
 
 .setup-panel h2,
+.app-install-panel h2,
 .connect-panel h2,
 .calibration-panel h2 {
   margin-top: 8px;
 }
 
 .setup-panel p,
+.app-install-panel p,
 .connect-panel p,
 .calibration-panel p {
   margin-top: 8px;
@@ -531,6 +535,7 @@ pre {
 
 @media (max-width: 820px) {
   .hero,
+  .app-install-panel,
   .setup-panel,
   .connect-panel,
   .calibration-panel,

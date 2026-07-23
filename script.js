@@ -16,7 +16,8 @@ const state = {
   lastLoggedAt: 0,
   lastSampleAt: Date.now(),
   latest: null,
-  room3d: null
+  room3d: null,
+  installPrompt: null
 };
 
 const maxTrend = 120;
@@ -31,7 +32,7 @@ const zoneLayout = {
 
 const objectLayout = [
   { name: "Router", x: 0.1, y: 0.12, color: 0x55d98b },
-  { name: "ESP32", x: 0.88, y: 0.16, color: 0x5fb4ff },
+  { name: "RippleNode One", x: 0.88, y: 0.16, color: 0x5fb4ff },
   { name: "Protected", x: 0.76, y: 0.76, color: 0xffc85a }
 ];
 
@@ -594,6 +595,45 @@ function disconnectSocket() {
   state.socket = null;
 }
 
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("./sw.js").catch(() => {
+    // The app still works without offline caching.
+  });
+}
+
+function configureInstallButton() {
+  const installButton = $("installApp");
+  if (!installButton) return;
+
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (standalone) {
+    installButton.textContent = "Installed";
+    installButton.disabled = true;
+    return;
+  }
+
+  installButton.addEventListener("click", async () => {
+    if (state.installPrompt) {
+      state.installPrompt.prompt();
+      await state.installPrompt.userChoice;
+      state.installPrompt = null;
+      installButton.textContent = "Use Share -> Add";
+      return;
+    }
+
+    installButton.textContent = "Use Share -> Add";
+    setTimeout(() => {
+      installButton.textContent = "Install App";
+    }, 3600);
+  });
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  state.installPrompt = event;
+});
+
 $("toggleSimulation").addEventListener("click", () => {
   state.simulation = !state.simulation;
   if (state.simulation) {
@@ -650,6 +690,8 @@ $("disconnectSocket").addEventListener("click", () => {
 });
 
 window.addEventListener("resize", resizeRoom3D);
+registerServiceWorker();
+configureInstallButton();
 
 setInterval(() => {
   if (!state.simulation) return;

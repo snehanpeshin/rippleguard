@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RippleGuard icon">
+  <rect width="512" height="512" rx="96" fill="#0b0f12"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#1d252d" stroke-width="44"/>
+  <circle cx="256" cy="256" r="110" fill="none" stroke="#5fb4ff" stroke-width="28"/>
+  <circle cx="256" cy="256" r="54" fill="#55d98b"/>
+  <path d="M256 88c66 0 126 39 153 99" fill="none" stroke="#ffc85a" stroke-width="32" stroke-linecap="round"/>
+  <path d="M103 300c18 73 79 124 153 124" fill="none" stroke="#ff6978" stroke-width="32" stroke-linecap="round"/>
+</svg>

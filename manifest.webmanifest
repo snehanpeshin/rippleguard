@@ -1,0 +1,19 @@
+{
+  "name": "RippleGuard",
+  "short_name": "RippleGuard",
+  "description": "Camera-free RF privacy sensing with the RippleNode One room device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f12",
+  "theme_color": "#0b0f12",
+  "icons": [
+    {
+      "src": "icons/rippleguard-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
