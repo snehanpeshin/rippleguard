@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <style>
+      .bg{fill:#fff}.ink{fill:#17202c}.muted{fill:#5f6b79}.line{stroke:#17202c;stroke-width:2;fill:none}.thin{stroke:#496273;stroke-width:1.4;fill:none}.dim{stroke:#126b64;stroke-width:1.7;fill:none}.box{fill:#f7f9fb;stroke:#17202c;stroke-width:2}.soft{fill:#edf4f2;stroke:#126b64;stroke-width:2}.warn{fill:#fff8e8;stroke:#9b7a3b;stroke-width:2}.pcb{fill:#e9f6ef;stroke:#0d514c;stroke-width:2}.shell{fill:#f4f6f8;stroke:#17202c;stroke-width:2}.txt{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#17202c}.small{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#5f6b79}.tiny{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#5f6b79}.title{font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:700;fill:#17202c}.label{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;fill:#0d514c}.mono{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#17202c}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#126b64"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="1000"/>
+  <text class="title" x="60" y="58">RippleNode One - Assembly and Packaging Concept</text>
+  <text class="small" x="62" y="86">Supplier concept drawing for assembly sequence, pilot packaging, and quotation discussion.</text>
+
+  <g transform="translate(90 155)">
+    <text class="label" x="0" y="-28">A. Exploded Assembly Concept</text>
+    <rect class="shell" x="75" y="0" width="520" height="118" rx="44"/>
+    <text class="small" x="258" y="66">top plastic shell</text>
+    <line class="dim" x1="335" y1="130" x2="335" y2="185" marker-end="url(#arrow)"/>
+    <rect class="pcb" x="120" y="200" width="430" height="250" rx="12"/>
+    <rect class="warn" x="388" y="228" width="112" height="70" rx="8"/>
+    <text class="tiny" x="404" y="266">antenna</text>
+    <rect class="box" x="216" y="246" width="170" height="88" rx="8"/>
+    <text class="small" x="245" y="294">ESP32 module</text>
+    <rect class="box" x="148" y="370" width="90" height="42" rx="8"/>
+    <text class="tiny" x="168" y="395">USB-C</text>
+    <circle class="warn" cx="320" cy="391" r="16"/><text class="tiny" x="300" y="430">LED</text>
+    <circle class="soft" cx="430" cy="391" r="25"/><text class="tiny" x="404" y="430">button</text>
+    <line class="dim" x1="335" y1="465" x2="335" y2="520" marker-end="url(#arrow)"/>
+    <rect class="shell" x="75" y="535" width="520" height="118" rx="44"/>
+    <text class="small" x="242" y="602">bottom plastic shell</text>
+    <rect class="soft" x="214" y="568" width="242" height="45" rx="12"/>
+    <text class="tiny" x="286" y="595">label / adhesive zone</text>
+  </g>
+
+  <g transform="translate(780 155)">
+    <text class="label" x="0" y="-28">B. Pilot Assembly Sequence</text>
+    <rect class="soft" x="0" y="0" width="460" height="342" rx="18"/>
+    <text class="small" x="24" y="42">1. Program ESP32 firmware using pogo/test pads.</text>
+    <text class="small" x="24" y="76">2. Power-test PCB from USB-C 5V.</text>
+    <text class="small" x="24" y="110">3. Confirm Wi-Fi connection to test SSID.</text>
+    <text class="small" x="24" y="144">4. Confirm valid sample packet output.</text>
+    <text class="small" x="24" y="178">5. Test LED states and button actions.</text>
+    <text class="small" x="24" y="212">6. Insert PCB into enclosure.</text>
+    <text class="small" x="24" y="246">7. Confirm USB-C alignment and LED visibility.</text>
+    <text class="small" x="24" y="280">8. Apply label / pilot serial number.</text>
+    <text class="small" x="24" y="314">9. Final RF sample check after enclosure assembly.</text>
+  </g>
+
+  <g transform="translate(780 570)">
+    <text class="label" x="0" y="-28">C. Pilot Package Contents</text>
+    <rect class="box" x="0" y="0" width="460" height="270" rx="18"/>
+    <text class="small" x="24" y="42">- RippleNode One device</text>
+    <text class="small" x="24" y="76">- USB-C cable</text>
+    <text class="small" x="24" y="110">- Quick start card</text>
+    <text class="small" x="24" y="144">- QR code to RippleGuard app</text>
+    <text class="small" x="24" y="178">- Basic placement guide</text>
+    <text class="small" x="24" y="212">- Privacy promise:</text>
+    <text class="txt" x="52" y="242">No camera. No microphone. Local-first.</text>
+  </g>
+
+  <g transform="translate(90 835)">
+    <text class="label" x="0" y="-24">D. Supplier Deliverables Requested</text>
+    <rect class="warn" x="0" y="0" width="1150" height="84" rx="18"/>
+    <text class="small" x="24" y="36">Final CAD enclosure files, PCB Gerbers, assembly drawing, BOM, programming/test jig proposal, production test checklist, and quotation for 10 / 50 / 200 / 500 / 1,000 units.</text>
+    <text class="small" x="24" y="62">Supplier should flag compliance, RF antenna, thermal, tooling, and lead-time risks before pilot order.</text>
+  </g>
+
+  <text class="tiny" x="62" y="952">Drawing status: Concept for supplier quotation only. Supplier must create final assembly drawing, tolerance stack, and manufacturing work instructions.</text>
+</svg>

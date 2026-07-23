@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <style>
+      .bg{fill:#fff}.ink{fill:#17202c}.muted{fill:#5f6b79}.line{stroke:#17202c;stroke-width:2;fill:none}.thin{stroke:#496273;stroke-width:1.4;fill:none}.dim{stroke:#126b64;stroke-width:1.7;fill:none}.box{fill:#f7f9fb;stroke:#17202c;stroke-width:2}.soft{fill:#edf4f2;stroke:#126b64;stroke-width:2}.warn{fill:#fff8e8;stroke:#9b7a3b;stroke-width:2}.txt{font-family:Arial,Helvetica,sans-serif;font-size:18px;fill:#17202c}.small{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#5f6b79}.tiny{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#5f6b79}.title{font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:700;fill:#17202c}.label{font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;fill:#0d514c}.mono{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#17202c}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#126b64"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1400" height="1000"/>
+  <text class="title" x="60" y="58">RippleNode One - Mechanical Concept Drawing</text>
+  <text class="small" x="62" y="86">Supplier concept drawing for pilot enclosure. Dimensions are initial targets and must be confirmed by PCB/enclosure supplier.</text>
+
+  <g transform="translate(80 145)">
+    <text class="label" x="0" y="-28">A. Top View - Enclosure Outer Shell</text>
+    <rect class="box" x="0" y="0" width="560" height="420" rx="72"/>
+    <rect class="warn" x="382" y="42" width="118" height="106" rx="18"/>
+    <text class="small" x="397" y="84">Antenna</text>
+    <text class="small" x="397" y="106">keepout</text>
+    <text class="tiny" x="392" y="130">plastic only</text>
+    <circle class="soft" cx="120" cy="304" r="32"/>
+    <text class="small" x="72" y="360">recessed button</text>
+    <circle class="warn" cx="235" cy="304" r="18"/>
+    <text class="small" x="202" y="360">status LED</text>
+    <rect class="box" x="402" y="328" width="94" height="38" rx="9"/>
+    <text class="small" x="398" y="390">USB-C opening</text>
+    <text class="tiny" x="28" y="398">No camera lens, microphone holes, speaker grille, or metal faceplate.</text>
+
+    <line class="dim" x1="0" y1="462" x2="560" y2="462" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line class="thin" x1="0" y1="435" x2="0" y2="482"/>
+    <line class="thin" x1="560" y1="435" x2="560" y2="482"/>
+    <text class="mono" x="245" y="493">56 mm target</text>
+
+    <line class="dim" x1="-42" y1="0" x2="-42" y2="420" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line class="thin" x1="-58" y1="0" x2="-20" y2="0"/>
+    <line class="thin" x1="-58" y1="420" x2="-20" y2="420"/>
+    <text class="mono" x="-92" y="238" transform="rotate(-90 -92 238)">46 mm target</text>
+  </g>
+
+  <g transform="translate(780 145)">
+    <text class="label" x="0" y="-28">B. Side View</text>
+    <rect class="box" x="0" y="172" width="470" height="110" rx="38"/>
+    <rect class="thin" x="54" y="132" width="250" height="40" rx="6"/>
+    <text class="small" x="90" y="122">Internal PCB centerline</text>
+    <rect class="box" x="350" y="206" width="70" height="34" rx="8"/>
+    <text class="small" x="336" y="304">USB-C port opening</text>
+    <line class="dim" x1="520" y1="172" x2="520" y2="282" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line class="thin" x1="494" y1="172" x2="538" y2="172"/>
+    <line class="thin" x1="494" y1="282" x2="538" y2="282"/>
+    <text class="mono" x="548" y="232">22 mm target</text>
+    <text class="tiny" x="0" y="360">Wall thickness target: 1.8-2.2 mm for pilot plastic enclosure.</text>
+    <text class="tiny" x="0" y="382">Confirm USB-C clearance after PCB connector selection.</text>
+  </g>
+
+  <g transform="translate(780 590)">
+    <text class="label" x="0" y="-28">C. Rear / Bottom Feature Zone</text>
+    <rect class="box" x="0" y="0" width="470" height="250" rx="50"/>
+    <rect class="soft" x="76" y="60" width="318" height="86" rx="18"/>
+    <text class="small" x="145" y="96">adhesive pad zone</text>
+    <text class="tiny" x="138" y="120">or optional keyhole mount</text>
+    <rect class="box" x="182" y="176" width="106" height="30" rx="8"/>
+    <text class="small" x="182" y="228">regulatory label area</text>
+  </g>
+
+  <g transform="translate(80 680)">
+    <text class="label" x="0" y="-28">D. Mechanical Notes</text>
+    <rect class="soft" x="0" y="0" width="560" height="185" rx="18"/>
+    <text class="small" x="24" y="38">1. Dimensions are pilot targets, not final tooling dimensions.</text>
+    <text class="small" x="24" y="68">2. Use matte ABS or PC/ABS plastic; no metal near antenna.</text>
+    <text class="small" x="24" y="98">3. LED may use small light pipe or translucent insert.</text>
+    <text class="small" x="24" y="128">4. Button should be recessed to avoid accidental reset.</text>
+    <text class="small" x="24" y="158">5. Enclosure should avoid camera/microphone-like features.</text>
+  </g>
+
+  <text class="tiny" x="62" y="952">Drawing status: Concept for supplier quotation only. Supplier must provide final CAD, DFM review, tolerances, and manufacturing drawings.</text>
+</svg>
